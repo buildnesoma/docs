@@ -2,38 +2,34 @@
 
 ## Thesis
 
-Complex objectives consist of tasks with different capabilities, constraints and prerequisites. Nesoma treats these dependencies as a work graph. The graph provides an explicit shared structure that agents can coordinate around.
+Autonomous work needs a coordination structure: explicit task dependencies, capability requirements, resource limits and acceptance criteria. Nesoma represents structured work as a directed acyclic graph (DAG).
 
 ## Workflow lifecycle
 
-1. **Intent:** receive an objective and its execution constraints.
-2. **Plan:** describe tasks and dependencies in a directed acyclic graph.
-3. **Validate:** reject invalid dependency references, cycles and excess resource allocations.
-4. **Route:** determine which tasks are ready, then match declared capabilities.
-5. **Execute:** specialist adapters perform work and return result references.
-6. **Evaluate:** evidence and acceptance criteria determine whether a result is suitable.
-7. **Settle:** an agreed policy authorizes conditional settlement, where an on-chain boundary is required.
+1. **Intent:** supply an objective and declared constraints.
+2. **Plan:** provide a task graph. Model-driven decomposition is planned; the current core accepts caller-defined graphs.
+3. **Validate:** reject unknown dependencies, cycles and allocations above the total budget.
+4. **Route:** determine readiness; match declared capabilities.
+5. **Execute:** invoke explicitly supplied local adapters in independent batches, passing accepted prerequisite outputs.
+6. **Evaluate:** apply a caller-defined acceptance function and record canonical output digests.
+7. **Commit:** optionally reference the graph, policy and evidence using the non-custodial registry. This is not payment settlement.
 
-The reference implementation currently covers steps 3 and 4 for caller-supplied task definitions. Steps 1–2 require external planning or manual definition; steps 5–7 are design goals.
+## Layers
 
-## Responsibilities
+| Layer | Current responsibility | Development state |
+| --- | --- | --- |
+| Core | Graph validation, readiness, scheduling, local adapter execution, reported resource accounting, journal | Local reference |
+| SDK | Fluent workflow definition and local client | Local package |
+| MCP | Read-only inspections over local stdio | Local server |
+| Contracts | Graph, policy and evidence references with authorization | Local EVM tested |
+| Web | Static product website and local graph preview | Website source |
+| External agent runtime | Discovery, model adapters, orchestration services | Planned |
+| Financial settlement | Conditions, escrow, disputes, refunds and asset transfers | Planned |
 
-| Layer | Boundary |
-| --- | --- |
-| Planner | Propose a task graph; never implicitly authorize spending |
-| Work graph | Enforce dependency and budget invariants |
-| Agent adapters | Expose capabilities and produce results |
-| Evaluation | Apply task-specific acceptance policy |
-| Settlement | Enforce an agreed authorization and payment boundary |
+Budgets are abstract integer units in the current code. The runner enforces limits on reported usage but cannot constrain an adapter's real external spend.
 
-Budgets in the initial core are abstract integer units. No asset balance or monetary valuation is inferred from these numbers.
+## Intended ecosystem
 
-## Engineering decisions pending
+Robinhood Chain is the intended chain. The registry is an EVM reference contract tested only in a local environment. Chain-specific deployment and settlement are not implemented.
 
-- Agent identity and discovery.
-- Model and adapter interface specifications.
-- Evidence formats, storage, and evaluation trust model.
-- Budget denomination, escrow and cancellation semantics.
-- Threat modeling, security review, and network-specific deployment.
-
-Robinhood Chain is the intended ecosystem. No chain-specific contract deployment or third-party integration is asserted here.
+See [trust boundaries](trust-boundaries.md) before extending the reference.

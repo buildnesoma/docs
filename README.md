@@ -2,15 +2,16 @@
 
 **The Work Graph for Autonomous Agents**
 
-Nesoma's thesis is that agentic infrastructure needs a coordination layer for structured work, not only intelligence at the level of an individual agent.
+Nesoma explores how a single objective can become coordinated work through task dependencies, specialist capabilities, explicit resource bounds and result references.
 
-## Read
+- [Architecture](architecture.md): system boundaries and workflow lifecycle.
+- [Developer setup](development.md): reproducible local setup for Core, SDK, MCP, and Contracts.
+- [Trust boundaries](trust-boundaries.md): what the present code does and does not guarantee.
 
-- [Architecture](architecture.md): system boundaries, workflow lifecycle and current status.
-- [Core](https://github.com/buildnesoma/core): local reference implementation.
-- [Contracts](https://github.com/buildnesoma/contracts): proposed settlement boundary.
-- [SDK](https://github.com/buildnesoma/sdk) and [MCP](https://github.com/buildnesoma/mcp): integration plans.
+## Repositories
 
-Design documents describe technical direction. They do not constitute proof of a live network, audited contracts, or production integrations.
+[Core](https://github.com/buildnesoma/core) · [SDK](https://github.com/buildnesoma/sdk) · [MCP](https://github.com/buildnesoma/mcp) · [Contracts](https://github.com/buildnesoma/contracts) · [Web](https://github.com/buildnesoma/web)
 
-[X](https://x.com/BuildNesoma) · MIT
+These documents distinguish the current local reference implementations from protocol design. No claim of live model integration, deployed settlement, or audited production infrastructure is made.
+
+[Follow @BuildNesoma](https://x.com/BuildNesoma) · MIT
